@@ -1,11 +1,18 @@
 # Aula 01 — Introdução à Robótica e Sustentabilidade
 
-Materiais previstos (ainda não publicados):
+## Materiais aprovados
 
-- [ ] Slides introdutórios
-- [ ] infográfico do funcionamento do robô
-- [ ] cartaz de coleta seletiva
-- [ ] ficha de esboço
-- [ ] fluxograma
+- [Slides orientadores — visualização no Canva](https://www.canva.com/d/puQeivHp_bwByzz) (12 slides)
+- [Kit de materiais impressos — visualização no Canva](https://www.canva.com/d/BXzwpIHJBHHAdKx) (4 páginas: infográfico, cartaz, fluxograma e ficha de esboço)
 
-Os arquivos serão acrescentados após produção e validação.
+## Arquivos para download direto
+
+Aguardam envio dos arquivos binários para esta pasta, com os nomes exatos abaixo:
+
+- `Aula_01_Slides_Introducao_Robotica.pdf`
+- `Aula_01_Slides_Introducao_Robotica.pptx`
+- `Aula_01_Materiais_Impressos.pdf`
+
+O portal habilita os links de download quando os arquivos estiverem disponíveis.
+
+Vídeos complementares: em seleção.
