@@ -1,2 +1,26 @@
-# robo-coleta-seletiva-educacional
+# Robô que auxilia na coleta seletiva de resíduos
+
 Produto educacional de robótica e sustentabilidade para o ensino de Computação no 9º ano do Ensino Fundamental.
+
+Licenciatura em Computação · IFB · Brasília, 2026.
+
+## Organização
+
+20 aulas de 90 minutos, totalizando 30 horas.
+
+- [Módulo 01 — Fundamentos de Robótica e Sustentabilidade](docs/modulo-01/index.html)
+- [Módulo 02 — Montagem do Robô e Sistemas de Controle](docs/modulo-02/index.html)
+- [Módulo 03 — Detecção de Resíduos e Interface de Seleção](docs/modulo-03/index.html)
+- [Módulo 04 — Análise dos Resultados e Avaliação do Projeto](docs/modulo-04/index.html)
+
+## Portal
+
+O site está na pasta `docs/`. Para publicar no GitHub Pages, selecione **Settings → Pages → Deploy from a branch → main → /docs → Save**.
+
+## Materiais
+
+Cada aula possui uma pasta `materiais/` com um índice dos materiais previstos. Os materiais finais ainda serão produzidos e revisados. A cartilha não foi publicada nesta etapa.
+
+## Manutenção
+
+Adicione os arquivos revisados à pasta da aula correspondente e atualize o índice HTML para incluir os links. A licença de reutilização dos materiais e códigos deverá ser definida pelos responsáveis antes da publicação definitiva.
