@@ -1,7 +1,7 @@
 // AULA 10 - Navegacao experimental | Arduino Mega 2560
 // TinyGPSPlus: instalar pelo Gerenciador de Bibliotecas da Arduino IDE.
 // GPS TX -> D19; D18 -> divisor 2,2k/2,7k -> GPS RX; GND comum.
-// Dois botoes entre D34/D35 e GND. Cesta: D32/D33 (sensor S6).
+// Dois botoes entre D34/D35 e GND. S6 reservado para a Aula 11.
 // Teste supervisionado, em area aberta, plana e sem pessoas.
 #include <TinyGPS++.h>
 #include <EEPROM.h> // biblioteca da memoria nao volatil do Arduino
@@ -9,14 +9,10 @@ TinyGPSPlus gps; // objeto que interpreta as mensagens NMEA
 
 const int botaoInicial = 34;
 const int botaoFinal = 35;
-const int trig[6] = {22, 24, 26, 28, 30, 32};
-const int echo[6] = {23, 25, 27, 29, 31, 33};
-int dist[6];
+const int trig[5] = {22, 24, 26, 28, 30};
+const int echo[5] = {23, 25, 27, 29, 31};
+int dist[5];
 const int limite = 25; // cm; ajustar conforme frenagem
-// Calibre com a cesta real: estes valores sao apenas exemplos.
-const int limiteObjeto = 12; // eco de objeto a 2-12 cm
-const int limiteVazio = 18;  // inicio da faixa de eco do fundo
-const int limiteVazioMax = 22; // fim da faixa; calibre na cesta real
 const double deslocamentoMin = 8.0; // metros para estimar rumo
 const double raioChegada = 10.0; // metros; chegada aproximada
 const double tolerancia = 25.0; // graus
@@ -34,9 +30,9 @@ double latitudeInicial, longitudeInicial;
 double latitudeDestino, longitudeDestino;
 bool inicialGravado = false, finalGravado = false;
 bool anteriorInicial = HIGH, anteriorFinal = HIGH;
-bool armado = false; // exige cesta vazia observada antes de iniciar
+bool partidaPendente = false; // aguarda soltar D34 antes de mover
 bool emPercurso = false;
-int leiturasVazias = 0, leiturasComObjeto = 0;
+
 double latA, lonA; // referencia do deslocamento atual
 int tentativas = 0, totalPassos = 0;
 
@@ -102,6 +98,9 @@ void gravarPontoInicial() {
   EEPROM.put(endLonInicial, longitudeInicial);
   EEPROM.update(endMarcaInicial, marcaValida); // confirma a gravacao
   inicialGravado = true;
+  // Novo inicio exige novo destino; nao use uma rota antiga por engano.
+  finalGravado = false;
+  EEPROM.update(endMarcaFinal, 0);
   Serial.println("Ponto inicial gravado");
 }
 void gravarPontoFinal() {
@@ -124,20 +123,10 @@ int medirDistancia(int t, int e) {
   // Aguarde entre disparos e continue lendo o GPS.
   unsigned long inicio = millis();
   while (millis() - inicio < 60UL) lerGPS();
-  if (tempo == 0) return -1; // sem eco: nao e leitura de cesta vazia
+  if (tempo == 0) return -1; // sem eco: leitura invalida
   int cm = tempo * 0.0343 / 2.0; // metade do percurso do som
   if (cm < 2 || cm > 400) return -1;
   return cm;
-}
-int lerCesta() {
-  // Indice 5 corresponde ao sexto sensor, ligado a D32/D33.
-  return medirDistancia(trig[5], echo[5]);
-}
-bool cestaVazia(int cm) {
-  return cm >= limiteVazio && cm <= limiteVazioMax;
-}
-bool objetoNaCesta(int cm) {
-  return cm >= 2 && cm <= limiteObjeto;
 }
 bool caminhoLivre() {
   parar(); // mede somente com motores parados
@@ -145,17 +134,16 @@ bool caminhoLivre() {
     dist[i] = medirDistancia(trig[i], echo[i]);
     if (dist[i] <= limite) return false; // obstaculo ou leitura invalida
   }
-  // Ultima leitura antes do movimento: a cesta precisa conter objeto.
-  return objetoNaCesta(lerCesta()) && posicaoValida()
+  // Antes de mover, confirme GPS e botoes soltos.
+  return posicaoValida()
       && digitalRead(botaoInicial) == HIGH
       && digitalRead(botaoFinal) == HIGH;
 }
 void encerrar() {
   parar();
   emPercurso = false;
-  armado = false; // exige retirada do objeto antes de novo ciclo
-  leiturasVazias = 0; leiturasComObjeto = 0;
-  Serial.println("Parado. Retire o objeto antes de nova tentativa.");
+  partidaPendente = false;
+  Serial.println("Parado. Retorne ao inicio e clique D34 para novo percurso.");
 }
 void moverPor(int tempo) {
   // A funcao recebe milissegundos; o movimento ja foi escolhido.
@@ -164,8 +152,7 @@ void moverPor(int tempo) {
   parar();
 }
 void iniciarPercurso() {
-  armado = false; // consome a autorizacao da cesta
-  leiturasVazias = 0; leiturasComObjeto = 0;
+  partidaPendente = false; // consome o clique de partida
   if (!inicialGravado || !finalGravado || !posicaoValida()) {
     Serial.println("Cadastre os dois pontos e confira GPS."); return;
   }
@@ -183,7 +170,7 @@ void iniciarPercurso() {
   }
   tentativas = 0; totalPassos = 0;
   emPercurso = true;
-  Serial.println("Percurso autorizado pela cesta");
+  Serial.println("Percurso autorizado pelo botao D34");
 }
 void navegarAteDestino() {
   // Uma chamada realiza apenas uma etapa; loop volta a ler os botoes.
@@ -237,7 +224,7 @@ void navegarAteDestino() {
 }
 void setup() {
   for (int p = 5; p <= 12; p++) { pinMode(p, OUTPUT); digitalWrite(p, LOW); }
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < 5; i++) {
     pinMode(trig[i], OUTPUT); digitalWrite(trig[i], LOW);
     pinMode(echo[i], INPUT);
   }
@@ -249,48 +236,52 @@ void setup() {
   anteriorFinal = digitalRead(botaoFinal);
   Serial.begin(9600); Serial1.begin(9600);
   carregarCoordenadas();
-  Serial.println("Cadastre os pontos. Retorne ao inicio com cesta vazia.");
+  Serial.println("D34: inicio/partida; D35: destino. Aguarde GPS valido.");
 }
 void loop() {
   parar(); lerGPS();
-  int cesta = lerCesta();
   bool b1 = digitalRead(botaoInicial), b2 = digitalRead(botaoFinal);
-  // Debounce: aguarde 30 ms e confira a leitura de novo.
+  // INPUT_PULLUP: um novo clique muda de HIGH para LOW.
   bool clique1 = anteriorInicial == HIGH && b1 == LOW;
   bool clique2 = anteriorFinal == HIGH && b2 == LOW;
   if (clique1 || clique2) {
+    // Debounce: confirme o contato depois de 30 ms.
     unsigned long inicio = millis();
     while (millis() - inicio < 30UL) lerGPS();
     b1 = digitalRead(botaoInicial); b2 = digitalRead(botaoFinal);
-    clique1 = clique1 && b1 == LOW; clique2 = clique2 && b2 == LOW;
+    clique1 = clique1 && b1 == LOW;
+    clique2 = clique2 && b2 == LOW;
   }
   anteriorInicial = b1; anteriorFinal = b2;
-  // Botao durante percurso interrompe; nao grava em movimento.
-  if (b1 == LOW || b2 == LOW) {
-    if (emPercurso) encerrar();
-    else if (cestaVazia(cesta)) {
-      if (clique1 && b2 == HIGH) gravarPontoInicial();
-      else if (clique2 && b1 == HIGH) gravarPontoFinal();
-    }
-    armado = false; leiturasVazias = 0; leiturasComObjeto = 0;
+
+  // Durante o percurso, qualquer botao solicita parada.
+  // Nao gravamos coordenadas nem iniciamos outra viagem nessa etapa.
+  if (emPercurso) {
+    if (b1 == LOW || b2 == LOW) encerrar();
+    else navegarAteDestino();
     return;
   }
-  if (emPercurso) {
-    if (!objetoNaCesta(cesta)) encerrar();
-    else navegarAteDestino();
-  } else if (cestaVazia(cesta)) {
-    // Duas leituras do fundo confirmam a cesta vazia.
-    if (leiturasVazias < 2) leiturasVazias++;
-    leiturasComObjeto = 0;
-    armado = leiturasVazias >= 2 && inicialGravado && finalGravado;
-  } else if (objetoNaCesta(cesta) && armado) {
-    leiturasVazias = 0;
-    // Duas leituras do objeto reduzem partidas por um eco isolado.
-    leiturasComObjeto++;
-    if (leiturasComObjeto >= 2) iniciarPercurso();
-  } else {
-    // Uma medida intermediaria nunca autoriza movimento.
-    leiturasVazias = 0; leiturasComObjeto = 0;
-    if (cesta == -1) armado = false; // falha: retire e reinsira objeto
+  // Os dois botoes juntos cancelam uma partida pendente.
+  if (b1 == LOW && b2 == LOW) {
+    partidaPendente = false;
+    return;
   }
+  if (clique1 && b2 == HIGH) {
+    if (!inicialGravado) {
+      gravarPontoInicial(); // primeiro clique: grava a origem
+    } else if (finalGravado) {
+      // Ambos cadastrados: D34 nao altera a EEPROM.
+      partidaPendente = true;
+      Serial.println("Solte D34 para iniciar no ponto inicial.");
+    } else {
+      gravarPontoInicial(); // permite corrigir a origem antes do destino
+    }
+  } else if (clique2 && b1 == HIGH) {
+    partidaPendente = false;
+    if (inicialGravado) gravarPontoFinal();
+    else Serial.println("Grave primeiro o inicio em D34.");
+  }
+  // Mantenha os motores parados enquanto o botao estiver pressionado.
+  // Depois de soltar, valide GPS e proximidade do inicio antes de partir.
+  if (partidaPendente && b1 == HIGH && b2 == HIGH) iniciarPercurso();
 }

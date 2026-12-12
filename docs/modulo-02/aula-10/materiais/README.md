@@ -5,7 +5,7 @@
 - [Slides em PowerPoint editável](Aula_10_Slides.pptx)
 - [Slides em PDF](Aula_10_Slides.pdf)
 - [Material impresso](Aula_10_Material_Impresso.pdf)
-- [Código Arduino comentado](Aula_10_Navegacao.ino)
+- [Código Arduino comentado](Aula_10_Navegacao/Aula_10_Navegacao.ino)
 - [Mapa permanente dos pinos](Mapa_Pinos_Projeto.csv)
 - [Checklist de montagem e testes](Aula_10_Checklist_Testes.pdf)
 - [Esquema do GPS (PNG)](Aula_10_Esquema_GPS.png)
@@ -21,6 +21,6 @@
 - [Fluxograma (PNG)](Aula_10_Fluxograma.png)
 - [Fluxograma (PDF)](Aula_10_Fluxograma.pdf)
 
-Arduino Mega 2560. Botões D34 (ponto inicial) e D35 (ponto final) gravam coordenadas na EEPROM. O sensor da cesta (D32/D33) autoriza a partida após confirmação de cesta vazia e presença de objeto. Preserve a pinagem anterior. Calibre os limites e teste sob supervisão em área aberta e delimitada.
+Arduino Mega 2560. Botões D34 (ponto inicial) e D35 (ponto final) gravam coordenadas na EEPROM. Após cadastrar os dois pontos, retorne ao início, clique novamente em D34 e solte para iniciar, sem sobrescrever a origem. S6 (D32/D33) permanece reservado para a Aula 11. Preserve a pinagem anterior. Calibre os limites e teste sob supervisão em área aberta e delimitada.
 
 Botões de quatro terminais: use um terminal de cada par, com INPUT_PULLUP interno (solto HIGH, pressionado LOW). Confirme os pares com multímetro e mantenha o debounce por software.
