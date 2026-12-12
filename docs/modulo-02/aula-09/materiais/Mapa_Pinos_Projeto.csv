@@ -1,0 +1,27 @@
+﻿Modulo;Componente;Driver;Entrada;Pino;Estado
+Motores;Dianteiro esquerdo;1;IN1;D12;Reservado
+Motores;Dianteiro esquerdo;1;IN2;D11;Reservado
+Motores;Dianteiro direito;1;IN3;D10;Reservado
+Motores;Dianteiro direito;1;IN4;D9;Reservado
+Motores;Traseiro esquerdo;2;IN1;D8;Reservado
+Motores;Traseiro esquerdo;2;IN2;D7;Reservado
+Motores;Traseiro direito;2;IN3;D6;Reservado
+Motores;Traseiro direito;2;IN4;D5;Reservado
+Serial USB;Comunicacao;Mega;RX;D0;Reservado
+Serial USB;Comunicacao;Mega;TX;D1;Reservado
+GPS;Comunicacao;Mega;TX1;D18;Reservado
+GPS;Comunicacao;Mega;RX1;D19;Reservado
+I2C;Comunicacao;Mega;SDA;D20;Reservado
+I2C;Comunicacao;Mega;SCL;D21;Reservado
+Ultrassom;HC-SR04 frontal central;Mega;TRIG;D22;Reservado
+Ultrassom;HC-SR04 frontal central;Mega;ECHO;D23;Reservado
+Ultrassom;HC-SR04 frontal esquerdo;Mega;TRIG;D24;Reservado
+Ultrassom;HC-SR04 frontal esquerdo;Mega;ECHO;D25;Reservado
+Ultrassom;HC-SR04 frontal direito;Mega;TRIG;D26;Reservado
+Ultrassom;HC-SR04 frontal direito;Mega;ECHO;D27;Reservado
+Ultrassom;HC-SR04 lateral esquerdo;Mega;TRIG;D28;Reservado
+Ultrassom;HC-SR04 lateral esquerdo;Mega;ECHO;D29;Reservado
+Ultrassom;HC-SR04 lateral direito;Mega;TRIG;D30;Reservado
+Ultrassom;HC-SR04 lateral direito;Mega;ECHO;D31;Reservado
+Ultrassom;HC-SR04 cesta;Mega;TRIG;D32;Reservado
+Ultrassom;HC-SR04 cesta;Mega;ECHO;D33;Reservado
