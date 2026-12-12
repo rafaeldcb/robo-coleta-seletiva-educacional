@@ -17,4 +17,6 @@
 - [Esquema de ligação (PNG)](Aula_09_Esquema.png)
 - [Esquema de ligação (PDF)](Aula_09_Esquema.pdf)
 
-Arduino Mega 2560 e módulo GY-GPS6MV2. TX do GPS ligado ao RX1 (D19); D18 permanece reservado, sem ligação nesta aula. GND comum. Confirme a tensão de alimentação e os níveis lógicos da placa. Preserve todas as reservas anteriores. Faça os testes com os motores desligados e em céu aberto.
+Arduino Mega 2560 e módulo GY-GPS6MV2. TX do GPS → D19 (RX1); D18 (TX1) → divisor de tensão → RX do GPS; GND comum. Divisor: 2,2 kΩ em série e 2,7 kΩ do RX ao GND (aprox. 2,76 V com entrada de 5 V). Confira a tensão lógica real da placa antes de conectar. Confirme a tensão de alimentação e os níveis lógicos da placa. Preserve todas as reservas anteriores. Faça os testes com os motores desligados e em céu aberto.
+
+**Correção:** os arquivos PDF, PNG e PowerPoint ainda aguardam substituição pela versão que inclui a ligação TX1 → RX do GPS.

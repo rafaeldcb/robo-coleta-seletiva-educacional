@@ -1,6 +1,6 @@
 // AULA 09 - Coordenadas GPS | Arduino Mega 2560
 // Instale TinyGPSPlus (Mikal Hart) no Gerenciador de Bibliotecas.
-// TX do GPS -> RX1 (D19), GND comum. D18 reservado, sem ligacao.
+// GPS TX -> D19 (RX1); D18 (TX1) -> divisor de tensao -> GPS RX. GND comum.
 // Confira tensao e niveis logicos. Mantenha os motores desligados.
 #include <TinyGPS++.h>
 

@@ -1,5 +1,5 @@
 // AULA 09 - Teste da comunicacao GPS | Arduino Mega 2560
-// TX do GPS -> RX1 (D19). GND comum. D18 reservado, sem ligacao.
+// GPS TX -> D19 (RX1); D18 (TX1) -> divisor de tensao -> GPS RX. GND comum.
 // Confira a alimentacao e os niveis logicos da placa antes de ligar.
 void setup() {
   Serial.begin(9600);   // Monitor Serial do computador
