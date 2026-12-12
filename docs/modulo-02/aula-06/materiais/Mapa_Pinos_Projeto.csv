@@ -1,0 +1,15 @@
+﻿Modulo;Motor;Driver;Entrada;Pino;Estado
+Motores;Dianteiro esquerdo;1;IN1;D12;Reservado
+Motores;Dianteiro esquerdo;1;IN2;D11;Reservado
+Motores;Dianteiro direito;1;IN3;D10;Reservado
+Motores;Dianteiro direito;1;IN4;D9;Reservado
+Motores;Traseiro esquerdo;2;IN1;D8;Reservado
+Motores;Traseiro esquerdo;2;IN2;D7;Reservado
+Motores;Traseiro direito;2;IN3;D6;Reservado
+Motores;Traseiro direito;2;IN4;D5;Reservado
+Serial USB;Comunicacao;Mega;RX;D0;Reservado
+Serial USB;Comunicacao;Mega;TX;D1;Reservado
+GPS;Comunicacao;Mega;TX1;D18;Reservado
+GPS;Comunicacao;Mega;RX1;D19;Reservado
+I2C;Comunicacao;Mega;SDA;D20;Reservado
+I2C;Comunicacao;Mega;SCL;D21;Reservado
