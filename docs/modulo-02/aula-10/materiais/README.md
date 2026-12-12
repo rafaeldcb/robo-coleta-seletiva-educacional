@@ -5,7 +5,7 @@
 - [Slides em PowerPoint editável](Aula_10_Slides.pptx)
 - [Slides em PDF](Aula_10_Slides.pdf)
 - [Material impresso](Aula_10_Material_Impresso.pdf)
-- [Código Arduino comentado](Aula_10_Navegacao/Aula_10_Navegacao.ino)
+- [Código Arduino comentado](Aula_10_Navegacao.ino)
 - [Mapa permanente dos pinos](Mapa_Pinos_Projeto.csv)
 - [Checklist de montagem e testes](Aula_10_Checklist_Testes.pdf)
 - [Esquema do GPS (PNG)](Aula_10_Esquema_GPS.png)
