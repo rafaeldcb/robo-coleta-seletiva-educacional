@@ -19,4 +19,4 @@
 
 Arduino Mega 2560 e módulo GY-GPS6MV2. TX do GPS → D19 (RX1); D18 (TX1) → divisor de tensão → RX do GPS; GND comum. Divisor: 2,2 kΩ em série e 2,7 kΩ do RX ao GND (aprox. 2,76 V com entrada de 5 V). Confira a tensão lógica real da placa antes de conectar. Confirme a tensão de alimentação e os níveis lógicos da placa. Preserve todas as reservas anteriores. Faça os testes com os motores desligados e em céu aberto.
 
-**Correção:** os arquivos PDF, PNG e PowerPoint ainda aguardam substituição pela versão que inclui a ligação TX1 → RX do GPS.
+**Revisão:** os seis arquivos atualizados foram enviados ao repositório; a ligação inclui TX1 → RX do GPS por divisor de tensão.
