@@ -19,7 +19,7 @@ O site está na pasta `docs/`. Para publicar no GitHub Pages, selecione **Settin
 
 ## Materiais
 
-As 20 aulas possuem páginas de apoio. A biblioteca do portal reúne o roteiro das aulas, materiais gerais, códigos-fonte, esquemas elétricos e desenhos, além dos instrumentos de avaliação. A cartilha consolidada em arquivo único não foi publicada nesta etapa.
+As 20 aulas possuem páginas de apoio. A biblioteca do portal reúne o roteiro das aulas, materiais gerais, códigos-fonte, esquemas elétricos e desenhos, além dos instrumentos de avaliação. A [cartilha integral em PDF](docs/sequencia-didatica/arquivos/Rob%C3%B4%20que%20auxilia%20na%20coleta%20seletiva%20de%20res%C3%ADduos%20%E2%80%94%20cartilha%20integral%2C%2020%20aulas%20(1).pdf) está disponível na biblioteca.
 
 ## Manutenção
 
