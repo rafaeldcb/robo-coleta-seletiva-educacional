@@ -1,11 +1,17 @@
-# Aula 16 — Testes de Campo
+# Aula 16 | Testes de Campo
 
-Materiais previstos (ainda não publicados):
+Módulo 03 • 90 minutos. Utilize o programa integrado da Aula 13, sem novas reservas de pinos. Registre resultados reais e realize ensaios supervisionados.
 
-- [ ] Organização do ambiente
-- [ ] cartazes das estações
-- [ ] protocolo
-- [ ] ficha de trajetórias
-- [ ] segurança
-
-Os arquivos serão acrescentados após produção e validação.
+- [Aula_16_Cartaz_Coleta.pdf](Aula_16_Cartaz_Coleta.pdf)
+- [Aula_16_Cartaz_Metal.pdf](Aula_16_Cartaz_Metal.pdf)
+- [Aula_16_Cartaz_Papel.pdf](Aula_16_Cartaz_Papel.pdf)
+- [Aula_16_Cartaz_Plastico.pdf](Aula_16_Cartaz_Plastico.pdf)
+- [Aula_16_Cartaz_Vidro.pdf](Aula_16_Cartaz_Vidro.pdf)
+- [Aula_16_Checklist_Seguranca.pdf](Aula_16_Checklist_Seguranca.pdf)
+- [Aula_16_Desenho_Ambiente.pdf](Aula_16_Desenho_Ambiente.pdf)
+- [Aula_16_Desenho_Ambiente.png](Aula_16_Desenho_Ambiente.png)
+- [Aula_16_Ficha_Trajetorias.pdf](Aula_16_Ficha_Trajetorias.pdf)
+- [Aula_16_Material_Impresso.pdf](Aula_16_Material_Impresso.pdf)
+- [Aula_16_Protocolo_Testes.pdf](Aula_16_Protocolo_Testes.pdf)
+- [Aula_16_Slides.pptx](Aula_16_Slides.pptx)
+- [Mapa_Pinos_Projeto.csv](Mapa_Pinos_Projeto.csv)
