@@ -13,5 +13,6 @@ Módulo 03 • 90 minutos. Utilize o programa integrado da Aula 13, sem novas re
 - [Aula_16_Ficha_Trajetorias.pdf](Aula_16_Ficha_Trajetorias.pdf)
 - [Aula_16_Material_Impresso.pdf](Aula_16_Material_Impresso.pdf)
 - [Aula_16_Protocolo_Testes.pdf](Aula_16_Protocolo_Testes.pdf)
+- [Aula_16_Slides.pdf](Aula_16_Slides.pdf)
 - [Aula_16_Slides.pptx](Aula_16_Slides.pptx)
 - [Mapa_Pinos_Projeto.csv](Mapa_Pinos_Projeto.csv)
