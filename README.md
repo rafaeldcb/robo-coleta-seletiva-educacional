@@ -19,7 +19,7 @@ O site está na pasta `docs/`. Para publicar no GitHub Pages, selecione **Settin
 
 ## Materiais
 
-Cada aula possui uma pasta `materiais/` com um índice dos materiais previstos. Os materiais finais ainda serão produzidos e revisados. A cartilha não foi publicada nesta etapa.
+As 20 aulas possuem páginas de apoio. A biblioteca do portal reúne o roteiro das aulas, materiais gerais, códigos-fonte, esquemas elétricos e desenhos, além dos instrumentos de avaliação. A cartilha consolidada em arquivo único não foi publicada nesta etapa.
 
 ## Manutenção
 
