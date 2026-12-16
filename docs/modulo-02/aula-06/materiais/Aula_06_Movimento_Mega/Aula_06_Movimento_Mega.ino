@@ -9,8 +9,8 @@
 
 const int DE1 = 12;
 const int DE2 = 11;
-const int DD1 = 10;
-const int DD2 = 9;
+const int M_DD1 = 10;
+const int M_DD2 = 9;
 const int TE1 = 8;
 const int TE2 = 7;
 const int TD1 = 6;
@@ -23,8 +23,8 @@ void setup() {
   // Configura cada pino como saida.
   pinMode(DE1, OUTPUT);
   pinMode(DE2, OUTPUT);
-  pinMode(DD1, OUTPUT);
-  pinMode(DD2, OUTPUT);
+  pinMode(M_DD1, OUTPUT);
+  pinMode(M_DD2, OUTPUT);
   pinMode(TE1, OUTPUT);
   pinMode(TE2, OUTPUT);
   pinMode(TD1, OUTPUT);
@@ -33,8 +33,8 @@ void setup() {
   // Comeca parado.
   digitalWrite(DE1, LOW);
   digitalWrite(DE2, LOW);
-  digitalWrite(DD1, LOW);
-  digitalWrite(DD2, LOW);
+  digitalWrite(M_DD1, LOW);
+  digitalWrite(M_DD2, LOW);
   digitalWrite(TE1, LOW);
   digitalWrite(TE2, LOW);
   digitalWrite(TD1, LOW);
@@ -44,8 +44,8 @@ void setup() {
   // Avanço
   digitalWrite(DE1, HIGH);
   digitalWrite(DE2, LOW);
-  digitalWrite(DD1, HIGH);
-  digitalWrite(DD2, LOW);
+  digitalWrite(M_DD1, HIGH);
+  digitalWrite(M_DD2, LOW);
   digitalWrite(TE1, HIGH);
   digitalWrite(TE2, LOW);
   digitalWrite(TD1, HIGH);
@@ -55,8 +55,8 @@ void setup() {
   // Para antes de mudar de sentido.
   digitalWrite(DE1, LOW);
   digitalWrite(DE2, LOW);
-  digitalWrite(DD1, LOW);
-  digitalWrite(DD2, LOW);
+  digitalWrite(M_DD1, LOW);
+  digitalWrite(M_DD2, LOW);
   digitalWrite(TE1, LOW);
   digitalWrite(TE2, LOW);
   digitalWrite(TD1, LOW);
@@ -66,8 +66,8 @@ void setup() {
   // Recuo
   digitalWrite(DE1, LOW);
   digitalWrite(DE2, HIGH);
-  digitalWrite(DD1, LOW);
-  digitalWrite(DD2, HIGH);
+  digitalWrite(M_DD1, LOW);
+  digitalWrite(M_DD2, HIGH);
   digitalWrite(TE1, LOW);
   digitalWrite(TE2, HIGH);
   digitalWrite(TD1, LOW);
@@ -77,8 +77,8 @@ void setup() {
   // Para antes de mudar de sentido.
   digitalWrite(DE1, LOW);
   digitalWrite(DE2, LOW);
-  digitalWrite(DD1, LOW);
-  digitalWrite(DD2, LOW);
+  digitalWrite(M_DD1, LOW);
+  digitalWrite(M_DD2, LOW);
   digitalWrite(TE1, LOW);
   digitalWrite(TE2, LOW);
   digitalWrite(TD1, LOW);
@@ -88,8 +88,8 @@ void setup() {
   // Giro à esquerda
   digitalWrite(DE1, LOW);
   digitalWrite(DE2, HIGH);
-  digitalWrite(DD1, HIGH);
-  digitalWrite(DD2, LOW);
+  digitalWrite(M_DD1, HIGH);
+  digitalWrite(M_DD2, LOW);
   digitalWrite(TE1, LOW);
   digitalWrite(TE2, HIGH);
   digitalWrite(TD1, HIGH);
@@ -99,8 +99,8 @@ void setup() {
   // Para antes de mudar de sentido.
   digitalWrite(DE1, LOW);
   digitalWrite(DE2, LOW);
-  digitalWrite(DD1, LOW);
-  digitalWrite(DD2, LOW);
+  digitalWrite(M_DD1, LOW);
+  digitalWrite(M_DD2, LOW);
   digitalWrite(TE1, LOW);
   digitalWrite(TE2, LOW);
   digitalWrite(TD1, LOW);
@@ -110,8 +110,8 @@ void setup() {
   // Giro à direita
   digitalWrite(DE1, HIGH);
   digitalWrite(DE2, LOW);
-  digitalWrite(DD1, LOW);
-  digitalWrite(DD2, HIGH);
+  digitalWrite(M_DD1, LOW);
+  digitalWrite(M_DD2, HIGH);
   digitalWrite(TE1, HIGH);
   digitalWrite(TE2, LOW);
   digitalWrite(TD1, LOW);
@@ -121,8 +121,8 @@ void setup() {
   // Para antes de mudar de sentido.
   digitalWrite(DE1, LOW);
   digitalWrite(DE2, LOW);
-  digitalWrite(DD1, LOW);
-  digitalWrite(DD2, LOW);
+  digitalWrite(M_DD1, LOW);
+  digitalWrite(M_DD2, LOW);
   digitalWrite(TE1, LOW);
   digitalWrite(TE2, LOW);
   digitalWrite(TD1, LOW);
